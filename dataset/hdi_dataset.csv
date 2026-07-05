@@ -1,0 +1,151 @@
+Country,Life_Expectancy,Mean_Years_Schooling,Expected_Years_Schooling,GNI_Per_Capita,HDI_Value,HDI_Category
+Switzerland,83.1,13.9,16.5,66933,0.962,Very High
+Norway,83.2,13.0,18.2,64660,0.961,Very High
+Iceland,82.7,13.7,19.1,55959,0.959,Very High
+Australia,83.3,12.9,22.0,48085,0.951,Very High
+Denmark,81.6,13.0,18.7,58662,0.948,Very High
+Sweden,83.0,12.9,19.5,55983,0.947,Very High
+Ireland,82.3,12.9,18.8,68371,0.945,Very High
+Germany,80.6,14.1,17.0,54534,0.942,Very High
+Netherlands,82.3,13.2,18.5,57707,0.941,Very High
+Finland,82.0,13.1,19.4,50608,0.940,Very High
+Singapore,84.1,11.8,16.5,92655,0.939,Very High
+Belgium,81.6,12.1,19.5,52085,0.937,Very High
+New Zealand,82.3,12.9,19.3,40087,0.937,Very High
+Canada,82.7,13.8,16.4,47487,0.936,Very High
+Liechtenstein,82.0,12.0,14.7,131032,0.935,Very High
+Luxembourg,82.0,12.3,14.0,79681,0.930,Very High
+United Kingdom,81.3,13.2,17.5,45225,0.929,Very High
+Austria,81.4,12.5,16.7,56228,0.926,Very High
+United States,77.2,13.7,16.3,64765,0.926,Very High
+Japan,84.3,13.4,15.2,42274,0.925,Very High
+South Korea,83.7,12.2,16.5,44501,0.925,Very High
+Slovenia,81.4,12.6,17.4,38081,0.926,Very High
+Israel,83.0,13.2,15.9,39225,0.919,Very High
+Malta,82.8,12.0,14.7,38081,0.918,Very High
+UAE,78.0,11.8,16.3,67462,0.911,Very High
+France,82.5,11.7,15.8,47761,0.910,Very High
+Spain,83.1,10.3,17.9,40975,0.905,Very High
+Czech Republic,79.0,12.8,16.5,38109,0.895,Very High
+Italy,83.5,10.6,16.0,40301,0.895,Very High
+Cyprus,82.0,12.6,15.3,38207,0.896,Very High
+Greece,82.2,11.2,20.1,29046,0.893,Very High
+Estonia,78.2,13.2,16.4,37388,0.890,Very High
+Poland,78.3,13.0,16.3,30249,0.876,Very High
+Lithuania,76.1,13.3,16.9,36483,0.875,Very High
+Saudi Arabia,76.9,9.9,17.6,49338,0.875,Very High
+Bahrain,79.9,9.6,15.6,42450,0.875,Very High
+Latvia,75.3,13.4,16.1,31506,0.863,Very High
+Portugal,81.6,9.5,17.1,31159,0.866,Very High
+Chile,80.5,10.6,16.6,23311,0.860,Very High
+Qatar,80.5,9.9,12.3,116799,0.855,Very High
+Slovakia,77.3,12.5,15.3,30694,0.848,Very High
+Hungary,76.7,11.9,15.4,30392,0.846,Very High
+Argentina,76.9,10.7,17.9,22554,0.842,Very High
+Croatia,78.4,11.4,15.1,27347,0.838,Very High
+Turkey,77.7,8.6,18.4,26408,0.838,Very High
+Montenegro,76.9,11.3,15.0,21111,0.832,Very High
+Kuwait,78.5,7.2,14.2,58590,0.831,Very High
+Uruguay,77.9,9.6,16.7,20915,0.830,Very High
+Romania,76.1,10.8,14.3,26449,0.821,Very High
+Russia,72.6,12.2,15.0,26157,0.822,Very High
+Oman,78.0,9.7,14.7,24419,0.816,Very High
+Costa Rica,80.8,9.3,15.2,19657,0.809,Very High
+Belarus,74.6,12.3,15.4,18383,0.808,Very High
+Panama,78.5,10.4,12.8,22267,0.805,Very High
+Serbia,76.3,11.2,15.0,19960,0.805,Very High
+Malaysia,76.9,10.4,13.3,27650,0.803,Very High
+Kazakhstan,71.8,11.9,15.4,22052,0.802,Very High
+Georgia,73.2,13.7,15.1,14040,0.802,Very High
+Thailand,80.5,7.9,14.9,17781,0.800,Very High
+Albania,78.5,10.5,15.3,13419,0.791,High
+Seychelles,73.4,9.9,14.7,24559,0.785,High
+Sri Lanka,77.0,11.1,14.0,11807,0.782,High
+Bosnia and Herzegovina,77.3,9.2,14.1,15783,0.780,High
+Iran,76.8,9.1,14.8,13185,0.774,High
+Ukraine,71.1,11.3,15.1,12375,0.773,High
+North Macedonia,75.5,9.8,14.1,16281,0.770,High
+Armenia,74.4,11.8,13.2,13612,0.769,High
+China,78.4,8.0,14.2,17504,0.768,High
+Dominican Republic,74.1,8.3,13.7,17317,0.767,High
+Cuba,74.5,12.0,14.3,8608,0.764,High
+Moldova,71.0,11.8,14.7,13596,0.763,High
+Peru,76.7,9.7,15.0,11839,0.762,High
+Mexico,75.0,8.9,14.3,18804,0.758,High
+Brazil,74.6,8.0,15.4,14693,0.754,High
+Colombia,77.9,8.7,14.5,14257,0.752,High
+Maldives,79.0,6.6,11.0,15183,0.747,High
+Azerbaijan,70.6,9.7,14.3,16046,0.745,High
+Algeria,76.9,7.9,13.4,11415,0.745,High
+Ecuador,76.8,9.7,14.8,11044,0.740,High
+Mongolia,69.9,10.4,15.4,10954,0.737,High
+Egypt,72.0,7.4,13.7,11466,0.731,High
+Tunisia,76.7,7.3,14.9,10214,0.731,High
+Uzbekistan,72.0,11.4,11.6,7869,0.727,High
+Paraguay,74.5,8.3,12.6,11018,0.717,High
+Jordan,74.8,10.5,11.3,10051,0.720,High
+Libya,71.9,7.3,13.4,15453,0.718,High
+Jamaica,74.5,9.9,13.7,9754,0.709,High
+South Africa,64.0,10.3,13.8,12757,0.713,High
+Lebanon,78.6,9.0,11.1,12523,0.706,High
+Indonesia,68.6,8.1,13.3,12129,0.705,High
+Vietnam,73.6,8.4,12.5,7867,0.703,High
+Venezuela,70.6,7.7,12.9,15026,0.699,Medium
+Philippines,71.2,9.3,13.2,9040,0.699,Medium
+Bolivia,64.3,9.2,14.0,9029,0.698,Medium
+Kyrgyzstan,71.5,10.8,13.2,4905,0.692,Medium
+Tajikistan,71.7,11.3,11.8,4219,0.685,Medium
+Morocco,74.0,5.4,13.0,7368,0.683,Medium
+El Salvador,73.3,7.4,12.3,8273,0.675,Medium
+Nicaragua,75.0,7.2,12.4,5399,0.667,Medium
+Bangladesh,72.4,6.2,12.2,5693,0.661,Medium
+India,67.2,6.7,11.9,6590,0.633,Medium
+Guatemala,74.3,6.4,10.6,8429,0.627,Medium
+Honduras,74.3,6.5,10.6,5311,0.621,Medium
+Laos,68.4,5.5,10.2,7413,0.607,Medium
+Namibia,63.8,7.6,12.5,9685,0.615,Medium
+Ghana,63.8,7.2,12.0,5313,0.602,Medium
+Kenya,66.7,7.0,11.3,4244,0.601,Medium
+Nepal,71.0,5.2,12.9,3457,0.601,Medium
+Cambodia,68.2,5.7,11.2,4246,0.593,Medium
+Eswatini,57.7,6.7,11.5,8380,0.597,Medium
+Myanmar,65.1,5.4,10.0,4961,0.585,Medium
+Angola,62.7,5.5,10.5,6699,0.586,Medium
+Cameroon,59.3,6.1,12.3,3618,0.576,Medium
+Congo Republic,64.6,6.6,12.1,3571,0.571,Medium
+Zambia,62.7,7.0,9.4,3326,0.565,Medium
+Papua New Guinea,65.0,4.7,9.8,3828,0.558,Medium
+Comoros,63.4,5.0,11.2,3099,0.558,Medium
+Ivory Coast,58.7,5.3,9.9,5370,0.550,Medium
+Zimbabwe,60.7,8.3,10.3,2666,0.550,Medium
+Pakistan,67.3,4.5,8.5,5233,0.544,Low
+Uganda,63.4,6.1,10.5,2176,0.544,Low
+Nigeria,53.1,6.7,10.0,5117,0.535,Low
+Haiti,63.9,6.0,9.0,2904,0.535,Low
+Rwanda,69.0,4.5,11.0,2105,0.534,Low
+Tanzania,65.5,5.8,8.4,2600,0.532,Low
+Togo,61.4,5.4,12.5,2632,0.539,Low
+Benin,61.0,4.0,12.8,3308,0.525,Low
+Senegal,67.9,3.5,8.9,3206,0.511,Low
+Sudan,65.9,3.9,8.0,3829,0.510,Low
+Djibouti,67.4,4.0,7.8,5625,0.509,Low
+Malawi,63.9,5.3,11.8,1573,0.508,Low
+Madagascar,67.0,5.6,9.1,1553,0.508,Low
+Gambia,62.4,4.5,9.9,2168,0.500,Low
+Ethiopia,65.5,3.0,8.8,2361,0.492,Low
+Eritrea,66.9,4.1,5.3,1916,0.492,Low
+DRC,60.7,6.5,9.8,1063,0.479,Low
+Afghanistan,63.0,3.9,10.1,1516,0.478,Low
+Liberia,64.1,4.7,10.0,1488,0.481,Low
+Sierra Leone,54.7,3.7,10.1,1682,0.477,Low
+Guinea,59.1,2.4,8.7,2405,0.465,Low
+Guinea-Bissau,59.7,3.5,9.1,1938,0.461,Low
+Burkina Faso,62.3,2.2,9.3,2177,0.449,Low
+Mozambique,60.2,3.9,9.9,1259,0.446,Low
+Burundi,61.9,3.7,10.5,716,0.426,Low
+Mali,58.9,2.3,7.8,2303,0.428,Low
+Central African Republic,53.7,4.3,7.6,993,0.404,Low
+Niger,62.4,2.1,6.9,1284,0.400,Low
+Chad,54.2,2.4,7.3,1555,0.394,Low
+South Sudan,55.5,4.7,5.3,768,0.385,Low
+Somalia,56.5,2.9,6.0,975,0.361,Low

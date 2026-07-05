@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — HDI Predictor</title>
+  <meta name="description" content="Learn about the Human Development Index, UNDP, and the machine learning workflow powering HDI Predictor."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ℹ️</text></svg>"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ── NAVBAR ───────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg hdi-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">🌍 HDI Predictor</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <i class="fas fa-bars" style="color:var(--text-primary)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('predict') }}"><i class="fas fa-brain me-1"></i>Predict</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}"><i class="fas fa-chart-bar me-1"></i>Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link active" href="{{ url_for('about') }}"><i class="fas fa-info-circle me-1"></i>About</a></li>
+        <li class="nav-item ms-2">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <i class="fas fa-sun" id="themeIcon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HEADER ───────────────────────────────────────────────── -->
+<div class="container pt-5 pb-2 text-center">
+  <div class="section-badge mb-2"><i class="fas fa-book-open"></i> Documentation</div>
+  <h1 class="section-title">About HDI Predictor</h1>
+  <p class="section-sub">Everything you need to know about the Human Development Index, the dataset, the ML pipeline, and the technologies used.</p>
+</div>
+
+<div class="container py-5">
+  <div class="row g-5">
+
+    <!-- ── LEFT COL ──────────────────────────────────────────── -->
+    <div class="col-lg-7">
+
+      <!-- WHAT IS HDI -->
+      <div class="glass-card mb-4 reveal">
+        <h4 class="fw-800 mb-3"><span style="font-size:1.5rem">🌍</span> What is the Human Development Index?</h4>
+        <p class="text-sec">The <strong style="color:var(--text-primary)">Human Development Index (HDI)</strong> is a composite statistic developed by the United Nations Development Programme (UNDP) to rank countries by their level of "human development." Published annually in the <em>Human Development Report</em>, it measures achievement in three key dimensions:</p>
+        <div class="row g-3 mt-2">
+          {% for icon, title, desc in [
+            ('❤️','Long & Healthy Life','Measured by life expectancy at birth. Countries with higher life expectancy achieve better scores in this dimension.'),
+            ('📚','Knowledge & Education','Measured by mean years of schooling for adults (25+) and expected years of schooling for school-age children.'),
+            ('💰','Decent Standard of Living','Measured by Gross National Income (GNI) per capita in 2017 PPP international dollars.'),
+          ] %}
+          <div class="col-md-4">
+            <div class="p-3 text-center rounded-3" style="background:var(--bg-tertiary)">
+              <div style="font-size:2rem;margin-bottom:8px">{{ icon }}</div>
+              <div class="fw-700 mb-1" style="font-size:.92rem">{{ title }}</div>
+              <div class="text-muted-c" style="font-size:.82rem">{{ desc }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="text-sec mt-3 mb-0">The HDI value ranges from <strong>0 to 1</strong>, where higher values indicate greater human development. It was created by economists Mahbub ul Haq and Amartya Sen in 1990.</p>
+      </div>
+
+      <!-- HDI CATEGORIES -->
+      <div class="glass-card mb-4 reveal">
+        <h4 class="fw-800 mb-3"><span style="font-size:1.5rem">🏷️</span> HDI Categories</h4>
+        <p class="text-sec mb-4">UNDP classifies countries into four tiers:</p>
+        {% for badge, label, range_, desc in [
+          ('badge-vh','🟢 Very High','HDI ≥ 0.800','Countries with advanced economies, high life expectancy (>75 years), and extensive education systems. Examples: Norway, Germany, Japan.'),
+          ('badge-hi','🔵 High','0.700 – 0.799','Developing economies with improving health and education systems. Examples: China, Brazil, Mexico.'),
+          ('badge-md','🟡 Medium','0.550 – 0.699','Countries with moderate development levels facing significant challenges in healthcare, education, or income. Examples: India, Kenya, Morocco.'),
+          ('badge-lo','🔴 Low','HDI < 0.550','Countries facing severe challenges in basic healthcare, education, and economic development. Examples: Niger, Chad, Somalia.'),
+        ] %}
+        <div class="d-flex align-items-start gap-3 mb-3 p-3 rounded-3" style="background:var(--bg-tertiary)">
+          <span class="{{ badge }}" style="white-space:nowrap;font-size:.85rem;padding:5px 12px">{{ label }}</span>
+          <div>
+            <div class="fw-700 mb-1" style="font-size:.88rem">{{ range_ }}</div>
+            <div class="text-sec" style="font-size:.87rem">{{ desc }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- ML WORKFLOW -->
+      <div class="glass-card mb-4 reveal">
+        <h4 class="fw-800 mb-3"><span style="font-size:1.5rem">🤖</span> Machine Learning Workflow</h4>
+        {% set steps = [
+          ('📂','Data Collection','150+ country dataset built from UNDP 2022 Human Development Report values.'),
+          ('🧹','Data Preprocessing','Handle missing values, clip extreme GNI values, apply log-transform to GNI to reduce skewness.'),
+          ('📊','Exploratory Data Analysis','9 automated plots: correlation heatmap, scatter plots, boxplots, distributions, and more — all saved to /static/images/.'),
+          ('⚖️','Feature Scaling','StandardScaler applied to all features before model training to normalise ranges.'),
+          ('🏋️','Model Training','4 regression models trained: Linear Regression, Random Forest, Gradient Boosting, XGBoost. Evaluated on 20% hold-out test set.'),
+          ('🏆','Best Model Selection','Model with the highest R² score automatically selected and saved via joblib.'),
+          ('🔮','Prediction','User inputs → log-transform GNI → scale → predict HDI score → map to category → generate recommendations.'),
+        ] %}
+        {% for icon, title, desc in steps %}
+        <div class="timeline-item">
+          <div class="tl-icon">{{ icon }}</div>
+          <div>
+            <div class="fw-700 mb-1">{{ title }}</div>
+            <div class="text-sec" style="font-size:.9rem">{{ desc }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div><!-- /left col -->
+
+    <!-- ── RIGHT COL ─────────────────────────────────────────── -->
+    <div class="col-lg-5">
+
+      <!-- UNDP -->
+      <div class="glass-card mb-4 reveal">
+        <h5 class="fw-700 mb-3"><span style="font-size:1.3rem">🏛️</span> About UNDP</h5>
+        <p class="text-sec" style="font-size:.93rem">The <strong style="color:var(--text-primary)">United Nations Development Programme (UNDP)</strong> is the UN's global development network. Founded in 1966, it works in 170+ countries to help eradicate poverty and reduce inequalities. The Human Development Report, first published in 1990, is its flagship publication introducing the HDI as an alternative to purely economic measures of development.</p>
+        <a href="https://hdr.undp.org" target="_blank" rel="noopener" class="btn-glow btn-sm-glow d-inline-flex mt-2">
+          <i class="fas fa-external-link-alt"></i> Visit UNDP HDR
+        </a>
+      </div>
+
+      <!-- DATASET -->
+      <div class="glass-card mb-4 reveal">
+        <h5 class="fw-700 mb-3"><span style="font-size:1.3rem">📋</span> Dataset Details</h5>
+        <div class="row g-2 text-center mb-3">
+          {% for val, label in [('150+','Countries'),('4','Features'),('4','Categories'),('2022','Data Year')] %}
+          <div class="col-6">
+            <div class="p-2 rounded-3" style="background:var(--bg-tertiary)">
+              <div class="fw-800 text-accent" style="font-size:1.4rem">{{ val }}</div>
+              <div class="text-muted-c" style="font-size:.76rem">{{ label }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="text-sec mb-2" style="font-size:.88rem"><strong style="color:var(--text-primary)">Input features:</strong></p>
+        <ul class="text-sec mb-0" style="font-size:.88rem;padding-left:1.2rem">
+          <li>Life Expectancy at Birth (years)</li>
+          <li>Mean Years of Schooling (25+ adults)</li>
+          <li>Expected Years of Schooling (children)</li>
+          <li>GNI per Capita (PPP 2017 int'l $)</li>
+        </ul>
+      </div>
+
+      <!-- TECH STACK -->
+      <div class="glass-card mb-4 reveal">
+        <h5 class="fw-700 mb-3"><span style="font-size:1.3rem">🛠️</span> Technology Stack</h5>
+        {% set techs = [
+          ('🐍','Python 3.x','Core language'),
+          ('🔥','Flask','Web framework'),
+          ('🤖','Scikit-learn','ML models'),
+          ('🐼','Pandas','Data manipulation'),
+          ('🔢','NumPy','Numerical computing'),
+          ('📊','Matplotlib / Seaborn','EDA visualisation'),
+          ('📈','Chart.js','Interactive charts'),
+          ('🎨','Bootstrap 5','Responsive UI'),
+          ('💾','Joblib','Model persistence'),
+          ('⚡','XGBoost','Gradient boosting'),
+        ] %}
+        {% for icon, name, desc in techs %}
+        <div class="d-flex align-items-center gap-3 mb-2 p-2 rounded-2" style="background:var(--bg-tertiary);border:1px solid var(--border)">
+          <span style="font-size:1.3rem;width:32px;text-align:center">{{ icon }}</span>
+          <div>
+            <div class="fw-700" style="font-size:.88rem">{{ name }}</div>
+            <div class="text-muted-c" style="font-size:.76rem">{{ desc }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- CTA -->
+      <div class="reveal">
+        <div class="glass-card text-center" style="background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(123,97,255,.06))">
+          <div style="font-size:3rem;margin-bottom:12px">🚀</div>
+          <h6 class="fw-700 mb-2">Ready to try it?</h6>
+          <p class="text-sec mb-3" style="font-size:.9rem">Enter your country's indicators and get an instant HDI prediction.</p>
+          <a href="{{ url_for('predict') }}" class="btn-glow btn-sm-glow">
+            <i class="fas fa-brain"></i> Start Predicting
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /right col -->
+
+  </div><!-- /row -->
+</div><!-- /container -->
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer class="hdi-footer mt-3">
+  <div class="container">
+    <div class="footer-divider mt-0"></div>
+    <p class="footer-copy">© 2024 HDI Predictor · Data: UNDP Human Development Report 2022</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "best_model": "Linear Regression",
+  "dataset_info": {
+    "total_countries": 150,
+    "features": [
+      "Life_Expectancy",
+      "Mean_Years_Schooling",
+      "Expected_Years_Schooling",
+      "GNI_Per_Capita"
+    ],
+    "target": "HDI_Value",
+    "category_distribution": {
+      "Very High": 59,
+      "High": 32,
+      "Low": 31,
+      "Medium": 28
+    }
+  },
+  "regression_metrics": {
+    "MAE": 0.0107,
+    "MSE": 0.0002,
+    "RMSE": 0.0139,
+    "R2": 0.9931
+  },
+  "classification_metrics": {
+    "Accuracy": 1.0,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1_Score": 1.0
+  },
+  "all_models": {
+    "Linear Regression": {
+      "MAE": 0.0107,
+      "MSE": 0.0002,
+      "RMSE": 0.0139,
+      "R2": 0.9931,
+      "Accuracy": 1.0
+    },
+    "Random Forest": {
+      "MAE": 0.02,
+      "MSE": 0.0008,
+      "RMSE": 0.0277,
+      "R2": 0.9725,
+      "Accuracy": 0.9667
+    },
+    "Gradient Boosting": {
+      "MAE": 0.021,
+      "MSE": 0.0009,
+      "RMSE": 0.0302,
+      "R2": 0.9673,
+      "Accuracy": 0.9667
+    },
+    "XGBoost": {
+      "MAE": 0.0226,
+      "MSE": 0.0009,
+      "RMSE": 0.0295,
+      "R2": 0.969,
+      "Accuracy": 0.9667
+    }
+  },
+  "feature_importance": {
+    "Life_Expectancy": 0.036065,
+    "Mean_Years_Schooling": 0.040201,
+    "Expected_Years_Schooling": 0.031397,
+    "GNI_Per_Capita": 0.064666
+  }
+}

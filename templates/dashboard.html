@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — HDI Predictor</title>
+  <meta name="description" content="Explore EDA plots, model metrics, feature importance, and confusion matrix for the HDI Predictor ML model."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ── NAVBAR ───────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg hdi-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">🌍 HDI Predictor</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <i class="fas fa-bars" style="color:var(--text-primary)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('predict') }}"><i class="fas fa-brain me-1"></i>Predict</a></li>
+        <li class="nav-item"><a class="nav-link active" href="{{ url_for('dashboard') }}"><i class="fas fa-chart-bar me-1"></i>Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}"><i class="fas fa-info-circle me-1"></i>About</a></li>
+        <li class="nav-item ms-2">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <i class="fas fa-sun" id="themeIcon"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HEADER ───────────────────────────────────────────────── -->
+<div class="container pt-5 pb-2 text-center">
+  <div class="section-badge mb-2"><i class="fas fa-chart-line"></i> Analytics Dashboard</div>
+  <h1 class="section-title">Model & Data Dashboard</h1>
+  <p class="section-sub">Explore EDA visualisations, model performance, feature importance, and prediction metrics.</p>
+</div>
+
+{% if not model_ready %}
+<div class="container mt-3">
+  <div class="alert text-center" style="background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.3);border-radius:12px;color:var(--clr-warning)">
+    <i class="fas fa-exclamation-triangle me-2"></i>
+    <strong>Model not trained yet.</strong> Run <code>python train_model.py</code> then reload.
+  </div>
+</div>
+{% else %}
+
+<div class="container py-4">
+
+  <!-- ── STAT CARDS ─────────────────────────────────────────── -->
+  <div class="row g-3 mb-5">
+    {% set dm = metrics.dataset_info %}
+    {% set rm = metrics.regression_metrics %}
+    {% set cm_met = metrics.classification_metrics %}
+    <div class="col-6 col-md-3 reveal">
+      <div class="stat-card">
+        <div class="si">🌍</div>
+        <div class="sv gradient-text counter" data-target="{{ dm.total_countries }}" data-suffix="+">0</div>
+        <div class="sl">Countries</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 reveal">
+      <div class="stat-card">
+        <div class="si">🏆</div>
+        <div class="sv gradient-text" style="font-size:1.1rem;font-weight:800">{{ metrics.best_model }}</div>
+        <div class="sl">Best Model</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 reveal">
+      <div class="stat-card">
+        <div class="si">📐</div>
+        <div class="sv gradient-text counter" data-target="{{ rm.R2 }}" data-decimal="true" data-decimals="4">0</div>
+        <div class="sl">R² Score</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 reveal">
+      <div class="stat-card">
+        <div class="si">🎯</div>
+        <div class="sv gradient-text counter" data-target="{{ (cm_met.Accuracy * 100)|round(1) }}" data-decimal="true" data-decimals="1" data-suffix="%">0%</div>
+        <div class="sl">Category Accuracy</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── REGRESSION & CLASSIFICATION METRICS ───────────────── -->
+  <div class="row g-4 mb-5">
+    <!-- Regression -->
+    <div class="col-md-6 reveal">
+      <div class="glass-card h-100">
+        <h6 class="fw-700 mb-4"><i class="fas fa-ruler-combined me-2 text-accent"></i>Regression Metrics</h6>
+        <div class="row g-3 text-center">
+          {% for label, key, icon in [
+            ('R² Score','R2','📐'),('MAE','MAE','📏'),('RMSE','RMSE','📊'),('MSE','MSE','🔢')
+          ] %}
+          <div class="col-6">
+            <div class="p-3 rounded-3" style="background:var(--bg-tertiary)">
+              <div style="font-size:1.5rem">{{ icon }}</div>
+              <div class="fw-800 text-accent" style="font-size:1.3rem">{{ rm[key] }}</div>
+              <div class="text-muted-c" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em">{{ label }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <!-- Classification -->
+    <div class="col-md-6 reveal">
+      <div class="glass-card h-100">
+        <h6 class="fw-700 mb-4"><i class="fas fa-bullseye me-2 text-accent"></i>Classification Metrics</h6>
+        <div class="row g-3 text-center">
+          {% for label, key, icon in [
+            ('Accuracy','Accuracy','🎯'),('Precision','Precision','🔍'),('Recall','Recall','🔁'),('F1 Score','F1_Score','⚖️')
+          ] %}
+          <div class="col-6">
+            <div class="p-3 rounded-3" style="background:var(--bg-tertiary)">
+              <div style="font-size:1.5rem">{{ icon }}</div>
+              <div class="fw-800" style="font-size:1.3rem;color:var(--clr-success)">{{ cm_met[key] }}</div>
+              <div class="text-muted-c" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em">{{ label }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INTERACTIVE CHARTS ─────────────────────────────────── -->
+  <div class="row g-4 mb-5">
+    <!-- Category distribution doughnut -->
+    <div class="col-md-4 reveal">
+      <div class="glass-card h-100">
+        <h6 class="fw-700 mb-3"><i class="fas fa-chart-pie me-2 text-accent"></i>Category Distribution</h6>
+        <div class="chart-box">
+          <canvas id="categoryChart"
+            data-values="{{ metrics.dataset_info.category_distribution | tojson }}">
+          </canvas>
+        </div>
+      </div>
+    </div>
+    <!-- Feature importance bar -->
+    <div class="col-md-4 reveal">
+      <div class="glass-card h-100">
+        <h6 class="fw-700 mb-3"><i class="fas fa-weight-hanging me-2 text-accent"></i>Feature Importance</h6>
+        <div class="chart-box">
+          <canvas id="featureChart"
+            data-values="{{ metrics.feature_importance | tojson }}">
+          </canvas>
+        </div>
+      </div>
+    </div>
+    <!-- Model comparison -->
+    <div class="col-md-4 reveal">
+      <div class="glass-card h-100">
+        <h6 class="fw-700 mb-3"><i class="fas fa-trophy me-2 text-accent"></i>Model Comparison</h6>
+        <div class="chart-box">
+          <canvas id="modelChart"
+            data-values="{{ metrics.all_models | tojson }}">
+          </canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODEL METRICS TABLE ────────────────────────────────── -->
+  <div class="mb-5 reveal">
+    <h5 class="fw-700 mb-3"><i class="fas fa-table me-2 text-accent"></i>All Models Performance</h5>
+    <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-md);overflow:auto">
+      <table class="metrics-tbl">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>R² Score</th>
+            <th>MAE</th>
+            <th>MSE</th>
+            <th>RMSE</th>
+            <th>Accuracy</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for name, m in metrics.all_models.items() %}
+          <tr {% if name == metrics.best_model %}class="best-row"{% endif %}>
+            <td>
+              {% if name == metrics.best_model %}
+              <i class="fas fa-crown me-2" style="color:var(--clr-warning)"></i>
+              {% endif %}
+              {{ name }}
+              {% if name == metrics.best_model %}
+              <span class="badge-vh ms-2" style="font-size:.72rem;padding:3px 10px">Best</span>
+              {% endif %}
+            </td>
+            <td class="fw-700">{{ m.R2 }}</td>
+            <td>{{ m.MAE }}</td>
+            <td>{{ m.MSE }}</td>
+            <td>{{ m.RMSE }}</td>
+            <td>{{ m.Accuracy }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── EDA PLOTS GALLERY ─────────────────────────────────── -->
+  {% if plots %}
+  <div class="mb-5">
+    <h5 class="fw-700 mb-3 reveal"><i class="fas fa-images me-2 text-accent"></i>EDA Visualisations <span class="text-muted-c" style="font-size:.85rem;font-weight:400">(click to enlarge)</span></h5>
+    <div class="row g-3">
+      {% for plot in plots %}
+      <div class="col-6 col-md-4 reveal">
+        <div class="plot-card">
+          <img src="{{ url_for('static', filename='images/' + plot.file) }}"
+               alt="{{ plot.title }}" loading="lazy"/>
+          <div class="plot-card-title">{{ plot.title }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── FEATURE INFO BARS ─────────────────────────────────── -->
+  <div class="mb-5 reveal">
+    <h5 class="fw-700 mb-4"><i class="fas fa-info-circle me-2 text-accent"></i>Feature Contribution</h5>
+    <div class="glass-card">
+      {% set fi = metrics.feature_importance %}
+      {% set fi_total = fi.values() | sum %}
+      {% for feat, imp in fi.items() %}
+      {% set pct = ((imp / fi_total) * 100) | round(1) %}
+      <div class="mb-4">
+        <div class="d-flex justify-content-between mb-1">
+          <span class="fw-600" style="font-size:.92rem">{{ feat.replace('_',' ') }}</span>
+          <span class="text-accent fw-700">{{ pct }}%</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" data-width="{{ pct }}"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div><!-- /container -->
+{% endif %}
+
+<!-- Image Lightbox Modal -->
+<div class="img-modal" id="imgModal">
+  <img src="" alt="EDA Plot" id="imgModalSrc"/>
+</div>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer class="hdi-footer mt-3">
+  <div class="container">
+    <div class="footer-divider mt-0"></div>
+    <p class="footer-copy">© 2024 HDI Predictor · UNDP Human Development Reports 2022</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
